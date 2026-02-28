@@ -1,0 +1,40 @@
+{
+  "name": "diffsnap",
+  "version": "1.0.0",
+  "description": "Filesystem snapshot and diff CLI tool",
+  "author": "Darksol",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.cjs",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "diffsnap": "./bin/diffsnap.cjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./index.cjs"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "dist-cjs",
+    "bin/diffsnap.cjs",
+    "index.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "test": "npm run build && node --test ./test/*.test.js",
+    "clean": "node ./scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2",
+    "typescript": "^5.6.3"
+  }
+}
